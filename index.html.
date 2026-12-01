@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnora Global | Earn More Opportunities</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f8f6ff;
+  color: #252044;
+}
+
+header {
+  background: #21134d;
+  color: white;
+  padding: 22px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #f5c85c;
+}
+
+.hero {
+  background: linear-gradient(135deg, #29145e, #6741a5);
+  color: white;
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.button {
+  display: inline-block;
+  background: #f5c85c;
+  color: #21134d;
+  padding: 14px 27px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+section {
+  padding: 45px 20px;
+  text-align: center;
+}
+
+section h2 {
+  margin-bottom: 18px;
+  color: #29145e;
+}
+
+.intro {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  max-width: 950px;
+  margin: 28px auto 0;
+}
+
+.card {
+  background: white;
+  padding: 28px 18px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.card h3 {
+  color: #6741a5;
+  margin-bottom: 12px;
+}
+
+.card p {
+  line-height: 1.6;
+}
+
+.join {
+  background: #eee8fb;
+}
+
+footer {
+  background: #21134d;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Earnora Global</div>
+</header>
+
+<div class="hero">
+  <h1>Discover New Earning Opportunities</h1>
+  <p>
+    Connecting People to Earning Opportunities.
+    Explore online tasks, partner rewards and opportunities
+    from one convenient platform.
+  </p>
+  <a href="#opportunities" class="button">Explore Opportunities</a>
+</div>
+
+<section>
+  <h2>Welcome to Earnora Global</h2>
+  <p class="intro">
+    Earnora Global is designed to connect members with
+    legitimate online earning opportunities through approved
+    advertising partners, sponsored activities, referrals
+    and affiliate offers.
+  </p>
+</section>
+
+<section id="opportunities">
+  <h2>Explore Our Opportunities</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Watch Ads</h3>
+      <p>Discover approved rewarded video advertisements and earn eligible rewards.</p>
+    </div>
+
+    <div class="card">
+      <h3>Sponsored Tasks</h3>
+      <p>Explore sponsored activities and qualifying partner tasks.</p>
+    </div>
+
+    <div class="card">
+      <h3>Refer Friends</h3>
+      <p>Invite others and discover referral reward opportunities.</p>
+    </div>
+
+    <div class="card">
+      <h3>Affiliate Offers</h3>
+      <p>Explore partner products and qualifying affiliate opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="join">
+  <h2>Your Opportunities Start Here</h2>
+  <p class="intro">
+    Join us as we build a platform connecting people
+    around the world to online earning opportunities.
+  </p>
+</section>
+
+<footer>
+  <p><strong>Earnora Global</strong></p>
+  <p>Connecting People to Earning Opportunities.</p>
+  <p>© 2026 Earnora Global. All rights reserved.</p>
+  <p>Rewards are subject to eligibility, verification and partner terms.</p>
+</footer>
+
+</body>
+</html>
