@@ -1,1 +1,93 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | Earnora Global</title><link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script defer src="app.js"></script></head><body><header class="top"><a class="brand" href="index.html"><span class="brand-mark">E</span> Earnora <b>Global</b></a><nav><a href="login.html">Log in</a></nav></header><main class="form-wrap"><form class="form-card" onsubmit="signup(event)"><span class="eyebrow">JOIN EARNORA GLOBAL</span><h1>Create your account</h1><p>Registration is free. Use an email address you can access.</p><label class="field"><span>Full name</span><input id="full_name" autocomplete="name" required></label><label class="field"><span>Email address</span><input id="email" type="email" autocomplete="email" required></label><label class="field"><span>Country</span><input id="country" autocomplete="country-name" required></label><label class="field"><span>Password (at least 8 characters)</span><input id="password" type="password" minlength="8" autocomplete="new-password" required></label><button class="btn gold" type="submit">Create free account</button><p id="message" class="form-note" aria-live="polite"></p><p class="form-note">By registering, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Notice</a>.</p><p>Already registered? <a href="login.html">Log in</a></p></form></main></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Earnora Global</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#17243a}
+    header{background:#10264a;color:#fff;padding:18px 22px;font-weight:700;font-size:22px}
+    header span{color:#36d6a0}.wrap{max-width:460px;margin:42px auto;padding:0 16px}
+    .card{background:#fff;padding:28px;border-radius:16px;box-shadow:0 8px 28px #10264a12}
+    h1{margin:0 0 8px;font-size:27px}.muted{color:#64748b;line-height:1.5}
+    label{display:block;margin:17px 0 7px;font-weight:600;font-size:14px}
+    input{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+    button{width:100%;border:0;border-radius:8px;background:#36d6a0;color:#10264a;padding:14px;font-size:16px;font-weight:700;margin-top:22px}
+    button:disabled{opacity:.6}.message{margin-top:16px;line-height:1.5;font-size:14px}
+    a{color:#176c75}.small{font-size:13px;color:#64748b;margin-top:20px}
+  </style>
+</head>
+<body>
+<header>Earnora <span>Global</span></header>
+<div class="wrap"><div class="card">
+  <h1>Create your account</h1>
+  <p class="muted">Join Earnora Global and explore legitimate earning opportunities.</p>
+  <form id="signup-form">
+    <label for="name">Full name</label>
+    <input id="name" autocomplete="name" required maxlength="80">
+    <label for="email">Email address</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+    <button id="submit" type="submit">Create account</button>
+  </form>
+  <div id="message" class="message" role="status"></div>
+  <p class="small">Already registered? <a href="login.html">Log in</a></p>
+  <p class="small">Rewards are subject to eligibility, partner terms and verification. Creating an account does not guarantee earnings.</p>
+</div></div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+  import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
+
+  const form = document.getElementById("signup-form");
+  const message = document.getElementById("message");
+  const button = document.getElementById("submit");
+
+  function show(text, good=false) {
+    message.textContent = text;
+    message.style.color = good ? "#176c45" : "#b42318";
+  }
+
+  const configured =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_URL.includes("PASTE_") &&
+    SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+    !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+
+  if (!configured) {
+    show("Registration setup is not finished yet. The website owner must add the Supabase Project URL and Publishable key in config.js.");
+    button.disabled = true;
+  } else {
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      show("Creating your account…", true);
+
+      const fullName = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: window.location.origin + "/login.html"
+        }
+      });
+
+      if (error) {
+        show(error.message);
+        button.disabled = false;
+        return;
+      }
+
+      form.reset();
+      show("Account request received. Check your email for a confirmation link before logging in.", true);
+      button.disabled = false;
+    });
+  }
+</script>
+</body>
+</html>
