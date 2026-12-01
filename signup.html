@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join Earnora Global</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #f5f1ff;
+  color: #281750;
+}
+.container {
+  max-width: 430px;
+  margin: 35px auto;
+  background: white;
+  padding: 30px 24px;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px #00000012;
+}
+h1 {
+  text-align: center;
+  color: #351b70;
+}
+p {
+  text-align: center;
+  line-height: 1.5;
+}
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px;
+  background: #351b70;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+}
+a { color: #6741a5; }
+.notice {
+  font-size: 13px;
+  color: #666;
+  margin-top: 18px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Earnora Global</h1>
+  <p>Create your free member account.</p>
+
+  <form onsubmit="event.preventDefault(); alert('This is a preview. Account registration will be activated when the secure member system is connected.');">
+    <label for="name">Full name</label>
+    <input id="name" type="text" placeholder="Enter your full name" required>
+
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="Enter your email" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Create a password" required minlength="8">
+
+    <label for="country">Country</label>
+    <input id="country" type="text" placeholder="Enter your country" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p class="notice">
+    Registration is currently a preview. Secure account creation will be connected before launch.
+  </p>
+  <p><a href="index.html">Back to homepage</a></p>
+</div>
+</body>
+</html>
